@@ -21,6 +21,7 @@ public class FruitPlanet extends World
         addObject(new Explorer(), 300, 200);
 
         // Ahora la fila se crea llamando al metodo, y lo podemos reutilizar
+        crearFila(6, 40, "tortuga");    // 6 tortugas arriba del todo
         crearFila(5, 100, "rana");      // 5 ranas arriba
         crearFila(4, 320, "tortuga");   // 4 tortugas abajo
     }
