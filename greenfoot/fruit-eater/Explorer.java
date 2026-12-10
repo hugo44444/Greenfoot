@@ -1,19 +1,42 @@
 import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 
-/**
- * Write a description of class Explorer here.
- * 
- * @author Hugo Valera
- * @version alfa 1
- */
+
 public class Explorer extends Actor
 {
-    /**
-     * Act - do whatever the Explorer wants to do. This method is called whenever
-     * the 'Act' or 'Run' button gets pressed in the environment.
-     */
+    private int turnSpeed = 4;
+    private int moveSpeed = 2;
+
     public void act()
     {
         // Add your action code here.
+        //When the player press the mouse button
+        //the character should turn towards the mouse
+       
+        if(Greenfoot.mouseClicked(null)){
+            //turn(turnSpeed);
+            int mouseX = Greenfoot.getMouseInfo().getX();
+            int mouseY = Greenfoot.getMouseInfo().getY();
+            turnTowards(mouseX, mouseY);
+            move(moveSpeed);
+        }
+       
+       
+        if(Greenfoot.isKeyDown("left")){
+            turn(-turnSpeed);
+        }
+       
+        if(Greenfoot.isKeyDown("right")){
+            turn(turnSpeed);
+        }
+       
+         if(Greenfoot.isKeyDown("up")){
+            move(moveSpeed);
+        }
+       
+        if(Greenfoot.isKeyDown("down")){
+            move(-moveSpeed);
+        }
+       
+       
     }
 }
